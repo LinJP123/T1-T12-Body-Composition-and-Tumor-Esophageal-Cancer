@@ -1,0 +1,63 @@
+experiment:
+  name: clinical_only
+  output_root: "experiments"
+  best_metric: "auc"
+
+data:
+  crop_dir: "process_data/FC/005_crop_data"
+  image_dir_name: null
+  use_tumor_mask: false
+  tummor_mask_dir_name: "tummor_mask"
+  use_fat_mask: false
+  fat_mask_dir_name: "fat_mask"
+  use_muscle_mask: false
+  muscle_mask_dir_name: "muscle_mask"
+  use_body_features: false
+  body_feature_name: "body_composition_features.csv"
+  body_feature_columns: null
+  label_name: "label.xlsx"
+  target_column: "pCR"
+  id_column: "Number"
+  clinical_path: "clinical.xlsx"
+  use_clinical: true
+  continuous_clinical_columns: ["Age", "BMI"]
+  categorical_clinical_columns: null  # Use [] to disable categorical features.
+  normalize_ct: true
+  ct_clip: null
+  ct_window_center: 40.0
+  ct_window_width: 300.0
+  standardize_features: true
+
+dataloader:
+  batch_size: 8
+  shuffle: true
+  num_workers: 0
+
+model:
+  input_size: [24, 128, 128]
+  patch_size: [4, 16, 16]
+  embed_dim: 32
+  image_encoder_depth: 4
+  image_encoder_num_heads: 2
+  fusion_depth: 4
+  fusion_num_heads: 2
+  risk_hidden_dim: 128
+  dropout: 0.3
+
+train:
+  epochs: 50
+  seed: 44
+  val_ratio: 0.3
+  lr: 0.0001
+  weight_decay: 0.01
+  max_batches: -1
+  device: "auto"
+  use_pos_weight: true
+  early_stopping:
+    enabled: true
+    patience: 50
+    min_delta: 0.0
+
+cross_validation:
+  enabled: false
+  n_splits: 3

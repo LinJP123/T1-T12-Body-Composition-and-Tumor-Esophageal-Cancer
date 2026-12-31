@@ -1,0 +1,4 @@
+mode: external_test
+experiment_dir: experiments/smat_tc
+crop_dir: process_data/HB/005_crop_data
+device: auto

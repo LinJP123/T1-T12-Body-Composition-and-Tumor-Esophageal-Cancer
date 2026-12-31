@@ -1,0 +1,10 @@
+torch==2.5.0
+numpy==1.26.4
+pandas==2.3.3
+SimpleITK==2.5.5
+nibabel==5.4.2
+PyYAML==6.0.3
+tensorboard==2.21.0
+scikit-learn==1.7.2
+Pillow==12.3.0
+openpyxl==3.1.5
